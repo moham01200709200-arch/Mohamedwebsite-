@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed WEB</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: rgba(12, 12, 12, 0.94);
+      --surface-soft: rgba(22, 20, 16, 0.9);
+      --text: #faf7f0;
+      --muted: #d6cfc2;
+      --gold-bright: #fff1b8;
+      --gold: #f5c542;
+      --gold-deep: #b8860b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 15%, rgba(245, 197, 66, 0.16), transparent 40%),
+        radial-gradient(circle at 82% 85%, rgba(184, 134, 11, 0.18), transparent 42%),
+        var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      line-height: 1.6;
+    }
+
+    .gold-frame {
+      width: 100%;
+      max-width: 900px;
+      padding: 2px;
+      border-radius: 26px;
+      background: linear-gradient(
+        135deg,
+        var(--gold-deep),
+        var(--gold-bright),
+        var(--gold),
+        var(--gold-deep)
+      );
+      box-shadow:
+        0 0 26px rgba(245, 197, 66, 0.34),
+        0 0 54px rgba(184, 134, 11, 0.22);
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 34px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid rgba(245, 197, 66, 0.28);
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 197, 66, 0.65);
+      background: rgba(245, 197, 66, 0.1);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 14px rgba(245, 197, 66, 0.24);
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.55rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold), #e5a922);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(245, 197, 66, 0.28));
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    mark {
+      display: inline-block;
+      margin-top: 8px;
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.22), rgba(184, 134, 11, 0.16));
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 197, 66, 0.65);
+      padding: 3px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      box-shadow: 0 0 14px rgba(245, 197, 66, 0.22);
+    }
+
+    .hero-image {
+      flex-shrink: 0;
+      padding: 3px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-deep));
+      box-shadow:
+        0 0 22px rgba(245, 197, 66, 0.36),
+        0 0 34px rgba(184, 134, 11, 0.24);
+    }
+
+    .hero-image img {
+      width: 235px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 19px;
+      display: block;
+    }
+
+    .info {
+      padding: 26px 0;
+      border-bottom: 1px solid rgba(245, 197, 66, 0.28);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+      color: var(--gold);
+      text-shadow: 0 0 12px rgba(245, 197, 66, 0.35);
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .info-list li {
+      background: var(--surface-soft);
+      border: 1px solid rgba(245, 197, 66, 0.36);
+      border-radius: 14px;
+      padding: 13px 15px;
+      color: var(--muted);
+      box-shadow: inset 0 0 14px rgba(245, 197, 66, 0.06);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .info-list li:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 20px rgba(245, 197, 66, 0.34);
+    }
+
+    .info-list strong {
+      color: var(--gold-bright);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #141005;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold), #d49b1a);
+      border: 1px solid var(--gold-bright);
+      box-shadow: 0 0 20px rgba(245, 197, 66, 0.42);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 30px rgba(245, 197, 66, 0.68);
+    }
+
+    .btn-secondary {
+      color: var(--gold-bright);
+      background: rgba(245, 197, 66, 0.08);
+      border: 1.5px solid rgba(245, 197, 66, 0.72);
+      box-shadow: 0 0 16px rgba(245, 197, 66, 0.24);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(245, 197, 66, 0.18);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 24px rgba(245, 197, 66, 0.48);
+    }
+
+    @media (max-width: 680px) {
+      .card {
+        padding: 22px;
+      }
+
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .hero-image img {
+        width: 190px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="gold-frame">
+    <main class="card">
+      <header class="hero">
+        <div class="hero-text">
+          <span class="badge">Portfolio</span>
+          <h1>WELCOME IN MY WEB</h1>
+          <p class="subtitle">
+            This website was designed by the developer
+            <mark>Mohamed Ibrahim Abu El-Sayed</mark>
+          </p>
+        </div>
+
+        <div class="hero-image">
+          <img src="images/photo1.jpg" alt="Mohamed Ibrahim Abu El-Sayed">
+        </div>
+      </header>
+
+      <section class="info">
+        <h2>Developer Information</h2>
+        <ul class="info-list">
+          <li><strong>Name:</strong> Muhammad Ibrahim Abu Al-Sayed</li>
+          <li><strong>Age:</strong> 16 years</li>
+          <li><strong>Country:</strong> Egypt</li>
+          <li><strong>Skills:</strong> Learn HTML</li>
+          <li><strong>Interests:</strong> I love programming and development through artificial intelligence.</li>
+          <li><strong>Personal:</strong> I love listening to the Holy Quran</li>
+        </ul>
+      </section>
+
+      <nav class="actions">
+        <a class="btn btn-primary" href="https://wa.me/Mo7hamed_ibra7em?s=t" target="_blank" rel="noopener">
+          Contact me on WhatsApp
+        </a>
+        <a class="btn btn-secondary" href="mohamed.html">
+          Click here to go to the second page
+        </a>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>

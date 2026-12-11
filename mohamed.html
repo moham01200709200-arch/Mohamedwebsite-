@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 2</title>
+  <style>
+    :root {
+      --bg: #061311;
+      --surface: rgba(10, 26, 23, 0.92);
+      --surface-soft: rgba(15, 38, 34, 0.85);
+      --text: #f3faf8;
+      --muted: #b8d4ce;
+      --emerald: #2dd4bf;
+      --emerald-soft: #99f6e4;
+      --bronze: #e09f5a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(45, 212, 191, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(224, 159, 90, 0.16), transparent 42%),
+        var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      line-height: 1.6;
+    }
+
+    .frame {
+      width: 100%;
+      max-width: 860px;
+      padding: 2px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, var(--emerald), var(--bronze), var(--emerald-soft));
+      box-shadow:
+        0 0 28px rgba(45, 212, 191, 0.28),
+        0 0 52px rgba(224, 159, 90, 0.18);
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 34px;
+    }
+
+    .header {
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(45, 212, 191, 0.24);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--emerald-soft);
+      border: 1px solid rgba(45, 212, 191, 0.55);
+      background: rgba(45, 212, 191, 0.1);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3.3vw, 2.3rem);
+      line-height: 1.2;
+      background: linear-gradient(90deg, var(--emerald-soft), var(--emerald), var(--bronze));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .player-wrap {
+      background: var(--surface-soft);
+      border: 1px solid rgba(45, 212, 191, 0.34);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow:
+        inset 0 0 18px rgba(45, 212, 191, 0.08),
+        0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    video {
+      width: 100%;
+      max-height: 70vh;
+      aspect-ratio: 16 / 9;
+      display: block;
+      border-radius: 12px;
+      background: #000000;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 14px;
+      color: var(--emerald-soft);
+      background: rgba(45, 212, 191, 0.1);
+      border: 1.5px solid rgba(45, 212, 191, 0.65);
+      box-shadow: 0 0 16px rgba(45, 212, 191, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--bronze);
+      box-shadow: 0 0 22px rgba(224, 159, 90, 0.38);
+    }
+
+    @media (max-width: 680px) {
+      .card {
+        padding: 20px;
+      }
+
+      .player-wrap {
+        padding: 10px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <main class="card">
+      <header class="header">
+        <span class="badge">Quran Recitations</span>
+        <h1>Listening to some recitations by Al-Minshawi</h1>
+        <p class="subtitle">Sheikh Muhammad Siddiq Al-Minshawi</p>
+      </header>
+
+      <section class="player-wrap">
+        <video controls preload="metadata" playsinline>
+          <source src="video/video2.mp4" type="video/mp4">
+        </video>
+      </section>
+
+      <nav class="actions">
+        <a class="btn" href="index.html">Back to Home</a>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
